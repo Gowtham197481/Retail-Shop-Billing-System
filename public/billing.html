@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Create a new bill - Select products, enter quantities, and generate invoices">
+    <title>Create Bill | PROLYNC STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         Navigation Bar
+         ============================================ -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <div class="brand-icon">🧾</div>
+                <span>PROLYNC STORE</span>
+            </a>
+            <button class="navbar-toggle" id="navToggle" type="button" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar-links" id="navLinks">
+                <li><a href="index.html">📦 Products</a></li>
+                <li><a href="billing.html" class="active">🛒 Create Bill</a></li>
+                <li><a href="history.html">📋 View Bills</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Main Content
+         ============================================ -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in">
+            <h1>Create New Bill</h1>
+            <p>Select products and generate an invoice</p>
+        </div>
+
+        <!-- Billing Layout: Product Selection + Cart -->
+        <div class="billing-layout animate-slide-up">
+            <!-- Left: Product Selection -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Select Products</h2>
+                </div>
+                <div class="card-body" style="padding-bottom: 0;">
+                    <div class="product-search">
+                        <span class="search-icon">🔍</span>
+                        <input type="text" id="productSearch" placeholder="Search products...">
+                    </div>
+                </div>
+                <div class="product-select-list" id="productList">
+                    <!-- Products will be loaded dynamically -->
+                </div>
+                <div class="empty-state" id="noProducts" style="display:none;">
+                    <div class="empty-icon">📦</div>
+                    <h3>No products found</h3>
+                    <p>Add products in the Products page first.</p>
+                </div>
+            </div>
+
+            <!-- Right: Cart / Bill Items -->
+            <div class="card">
+                <div class="card-header">
+                    <h2>Bill Items</h2>
+                    <span style="color: var(--gray-400); font-size: 0.85rem;" id="itemCount">0 items</span>
+                </div>
+
+                <!-- Customer Name -->
+                <div class="customer-input">
+                    <input type="text" id="customerName" placeholder="Customer name (optional)">
+                </div>
+
+                <!-- Cart items table -->
+                <div class="table-wrapper" id="cartTableWrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Product</th>
+                                <th>Price</th>
+                                <th>Qty</th>
+                                <th>Subtotal</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="cartTableBody">
+                            <!-- Cart items dynamically added here -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Empty cart state -->
+                <div class="empty-state" id="emptyCart">
+                    <div class="empty-icon">🛒</div>
+                    <h3>Cart is empty</h3>
+                    <p>Click the + button to add products to this bill.</p>
+                </div>
+
+                <!-- Cart Summary -->
+                <div class="cart-summary" id="cartSummary" style="display: none;">
+                    <div class="summary-row">
+                        <span>Items Total</span>
+                        <span class="amount" id="subtotalAmount">₹0.00</span>
+                    </div>
+                    <div class="summary-row total">
+                        <span>Grand Total</span>
+                        <span class="amount" id="grandTotal">₹0.00</span>
+                    </div>
+                </div>
+
+                <!-- Cart Actions -->
+                <div class="cart-actions" id="cartActions" style="display: none;">
+                    <button class="btn btn-outline" id="clearCartBtn" type="button">🗑️ Clear</button>
+                    <button class="btn btn-success btn-lg" id="generateBillBtn" type="button">🧾 Generate Bill</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         Invoice Modal (shown after bill is generated)
+         ============================================ -->
+    <div class="modal-overlay" id="invoiceModal">
+        <div class="modal" style="max-width: 850px;">
+            <div class="modal-header">
+                <h2>Invoice Preview</h2>
+                <button class="modal-close" id="invoiceCloseBtn" type="button">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div id="invoiceContent">
+                    <!-- Invoice will be rendered here -->
+                </div>
+            </div>
+            <div class="modal-footer no-print">
+                <button class="btn btn-outline" id="invoiceCloseBtn2" type="button">Close</button>
+                <button class="btn btn-primary" id="printInvoiceBtn" type="button">🖨️ Print Invoice</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/billing.js"></script>
+
+    <!-- Mobile nav toggle -->
+    <script>
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

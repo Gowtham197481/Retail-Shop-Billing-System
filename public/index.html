@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Retail Shop Billing System - Manage products, create bills, and track sales">
+    <title>Products | PROLYNC STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         Navigation Bar
+         ============================================ -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <div class="brand-icon">🧾</div>
+                <span>PROLYNC STORE</span>
+            </a>
+            <button class="navbar-toggle" id="navToggle" type="button" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar-links" id="navLinks">
+                <li><a href="index.html" class="active">📦 Products</a></li>
+                <li><a href="billing.html">🛒 Create Bill</a></li>
+                <li><a href="history.html">📋 View Bills</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Main Content
+         ============================================ -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in">
+            <h1>Product Management</h1>
+            <p>Add, edit, and manage your shop inventory</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row animate-slide-up" id="statsRow">
+            <div class="stat-card">
+                <div class="stat-icon blue">📦</div>
+                <div class="stat-info">
+                    <h3 id="totalProducts">0</h3>
+                    <p>Total Products</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">✅</div>
+                <div class="stat-info">
+                    <h3 id="inStockCount">0</h3>
+                    <p>In Stock</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">⚠️</div>
+                <div class="stat-info">
+                    <h3 id="lowStockCount">0</h3>
+                    <p>Low Stock</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">🚫</div>
+                <div class="stat-info">
+                    <h3 id="outOfStockCount">0</h3>
+                    <p>Out of Stock</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Products Card -->
+        <div class="card animate-slide-up">
+            <div class="card-header">
+                <h2>All Products</h2>
+                <button class="btn btn-primary" id="addProductBtn" type="button">+ Add Product</button>
+            </div>
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>Product Name</th>
+                            <th>Price (₹)</th>
+                            <th>Stock</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="productsTableBody">
+                        <!-- Products will be loaded here dynamically -->
+                    </tbody>
+                </table>
+            </div>
+            <!-- Empty State (shown when no products) -->
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div class="empty-icon">📦</div>
+                <h3>No products yet</h3>
+                <p>Click "Add Product" to add your first product to the inventory.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         Add/Edit Product Modal
+         ============================================ -->
+    <div class="modal-overlay" id="productModal">
+        <div class="modal">
+            <div class="modal-header">
+                <h2 id="modalTitle">Add New Product</h2>
+                <button class="modal-close" id="modalCloseBtn" type="button">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="productForm">
+                    <input type="hidden" id="productId">
+                    <div class="form-grid">
+                        <div class="form-group" style="grid-column: 1 / -1;">
+                            <label for="productName">Product Name</label>
+                            <input type="text" id="productName" placeholder="e.g., Rice (1kg)" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productPrice">Price (₹)</label>
+                            <input type="number" id="productPrice" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="productStock">Stock Quantity</label>
+                            <input type="number" id="productStock" placeholder="0" min="0" required>
+                        </div>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-outline" id="modalCancelBtn" type="button">Cancel</button>
+                <button class="btn btn-primary" id="saveProductBtn" type="button">Save Product</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- ============================================
+         JavaScript: Product Management Logic
+         ============================================ -->
+    <script src="js/products.js"></script>
+
+    <!-- Mobile nav toggle -->
+    <script>
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="View billing history - Past bills, invoices, and sales records">
+    <title>Bill History | PROLYNC STORE</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- ============================================
+         Navigation Bar
+         ============================================ -->
+    <nav class="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="navbar-brand">
+                <div class="brand-icon">🧾</div>
+                <span>PROLYNC STORE</span>
+            </a>
+            <button class="navbar-toggle" id="navToggle" type="button" aria-label="Toggle navigation">☰</button>
+            <ul class="navbar-links" id="navLinks">
+                <li><a href="index.html">📦 Products</a></li>
+                <li><a href="billing.html">🛒 Create Bill</a></li>
+                <li><a href="history.html" class="active">📋 View Bills</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- ============================================
+         Main Content
+         ============================================ -->
+    <main class="container">
+        <!-- Page Header -->
+        <div class="page-header animate-fade-in">
+            <h1>Bill History</h1>
+            <p>View and manage past billing records</p>
+        </div>
+
+        <!-- Stats Row -->
+        <div class="stats-row animate-slide-up">
+            <div class="stat-card">
+                <div class="stat-icon blue">🧾</div>
+                <div class="stat-info">
+                    <h3 id="totalBills">0</h3>
+                    <p>Total Bills</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon green">💰</div>
+                <div class="stat-info">
+                    <h3 id="totalRevenue">₹0</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon orange">📅</div>
+                <div class="stat-info">
+                    <h3 id="todayBills">0</h3>
+                    <p>Today's Bills</p>
+                </div>
+            </div>
+            <div class="stat-card">
+                <div class="stat-icon purple">📈</div>
+                <div class="stat-info">
+                    <h3 id="todayRevenue">₹0</h3>
+                    <p>Today's Revenue</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bills List -->
+        <div class="card animate-slide-up">
+            <div class="card-header">
+                <h2>All Bills</h2>
+            </div>
+            <div class="card-body" id="billsList">
+                <!-- Bills will be loaded here dynamically -->
+            </div>
+            <!-- Empty state -->
+            <div class="empty-state" id="emptyState" style="display:none;">
+                <div class="empty-icon">📋</div>
+                <h3>No bills yet</h3>
+                <p>Create your first bill from the "Create Bill" page.</p>
+            </div>
+        </div>
+    </main>
+
+    <!-- ============================================
+         Bill Detail Modal
+         ============================================ -->
+    <div class="modal-overlay" id="billDetailModal">
+        <div class="modal" style="max-width: 850px;">
+            <div class="modal-header">
+                <h2>Bill Details</h2>
+                <button class="modal-close" id="billDetailClose" type="button">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 0;">
+                <div id="billDetailContent">
+                    <!-- Bill detail / invoice will be rendered here -->
+                </div>
+            </div>
+            <div class="modal-footer no-print">
+                <button class="btn btn-outline" id="billDetailCloseBtn" type="button">Close</button>
+                <button class="btn btn-primary" id="printBillBtn" type="button">🖨️ Print</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- JavaScript -->
+    <script src="js/history.js"></script>
+
+    <!-- Mobile nav toggle -->
+    <script>
+        document.getElementById('navToggle').addEventListener('click', () => {
+            document.getElementById('navLinks').classList.toggle('show');
+        });
+    </script>
+</body>
+
+</html>
